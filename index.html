@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Gestão de Guilda - Liderança</title>
+  <style>
+    :root {
+      --bg: #0c0a12;
+      --card: #161221;
+      --card-2: #1f1930;
+      --border: #2f2547;
+      --text: #f5f2ff;
+      --muted: #a69bc4;
+      --accent: #8b5cf6;
+      --accent-2: #6d28d9;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-header {
+      background: linear-gradient(145deg, #1a132b, #110d1c);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shield {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    .guild-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .guild-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .audio-bar {
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 10px;
+      font-size: 0.75rem;
+    }
+
+    .audio-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .list-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-main {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #120e1c;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.22);
+      border-top: 2px solid var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: #1e1633;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Salvo com sucesso</div>
+
+  <div class="container">
+    <header class="top-header">
+      <div class="top-row">
+        <div class="brand-box">
+          <div class="shield">GLD</div>
+          <div>
+            <div class="guild-title">COMANDO ELITE</div>
+            <div class="guild-sub">Painel Restrito da Liderança • Gestão Operacional</div>
+          </div>
+        </div>
+        <div class="badge">NV. 7 • TOP 30<br />REGIONAL</div>
+      </div>
+
+      <div class="audio-bar">
+        <button id="toggleAudioBtn" class="btn" type="button">▶ Tocar Lo-Fi</button>
+        <input id="volumeRange" type="range" min="0" max="1" step="0.05" value="0.5" style="max-width: 110px;" />
+        <div id="audioStatus" class="audio-status">Som ambiente pronto (clique para tocar)</div>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Membros Ativos</div>
+        <div id="statMembers" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pontos Temporada</div>
+        <div id="statPoints" class="stat-value">24.030</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Guerra Atual</div>
+        <div id="statWar" class="stat-value">8.040</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">X-Treinos Agendados</div>
+        <div id="statScrims" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- ABA 1: MEMBROS -->
+    <section id="tab-membros" class="tab-panel active">
+      <div class="section-card">
+        <div class="section-title">1. Registro de Membros &amp; WhatsApp</div>
+        <div class="section-desc">Identificação cruzada entre Nick, ID do jogo e número no grupo.</div>
+
+        <div class="form-grid">
+          <input id="memberNick" type="text" placeholder="Nick no jogo" />
+          <input id="memberId" type="text" placeholder="ID da conta" />
+          <input id="memberPhone" type="text" placeholder="WhatsApp (ex: 51999999999)" />
+          <button id="addMemberBtn" class="btn" type="button">+ Salvar Membro</button>
+        </div>
+
+        <input id="searchMember" type="text" placeholder="Buscar por nome no jogo, ID ou número..." />
+        <div id="membersList"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PONTOS -->
+    <section id="tab-pontos" class="tab-panel">
+      <div class="section-card">
+        <div class="section-title">Pontuação da Temporada</div>
+        <div class="section-desc">Atualize e salve os pontos gerais da guilda.</div>
+        <div class="form-grid">
+          <input id="inputPoints" type="number" placeholder="Pontos da temporada" />
+          <button id="savePointsBtn" class="btn" type="button">Salvar Pontos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: GUERRA -->
+    <section id="tab-guerra" class="tab-panel">
+      <div class="section-card">
+        <div class="section-title">Guerra de Guilda</div>
+        <div class="section-desc">Controle da pontuação atual da guerra.</div>
+        <div class="form-grid">
+          <input id="inputWar" type="number" placeholder="Pontos da guerra atual" />
+          <button id="saveWarBtn" class="btn" type="button">Salvar Guerra</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: X-TREINOS -->
+    <section id="tab-xtreinos" class="tab-panel">
+      <div class="section-card">
+        <div class="section-title">X-Treinos Agendados</div>
+        <div class="section-desc">Registre horários e adversários dos treinos.</div>
+        <div class="form-grid">
+          <input id="scrimTitle" type="text" placeholder="Ex: 4v4 contra Guilda X - 21h" />
+          <button id="addScrimBtn" class="btn" type="button">+ Agendar Treino</button>
+        </div>
+        <div id="scrimsList"></div>
+      </div>
+    </section>
+
+    <!-- ABA 5: IDEIAS -->
+    <section id="tab-ideias" class="tab-panel">
+      <div class="section-card">
+        <div class="section-title">Ideias &amp; Estratégias</div>
+        <div class="section-desc">Anotações rápidas da liderança salvas no aparelho.</div>
+        <div class="form-grid">
+          <textarea id="ideaText" rows="3" placeholder="Escreva uma call, estratégia ou ideia..."></textarea>
+          <button id="addIdeaBtn" class="btn" type="button">+ Salvar Ideia</button>
+        </div>
+        <div id="ideasList"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Backup dos Dados</div>
+        <div class="section-desc">Exporte seus dados em texto para não perder ao trocar de navegador ou aparelho.</div>
+        <div class="row-actions" style="flex-wrap: wrap;">
+          <button id="exportBtn" class="btn btn-ghost" type="button">Exportar JSON</button>
+          <button id="importBtn" class="btn btn-ghost" type="button">Importar JSON</button>
+        </div>
+        <textarea id="backupArea" rows="4" style="margin-top: 10px;" placeholder="Aqui aparece o backup ou cole um JSON para restaurar..."></textarea>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-membros" type="button">Membros</button>
+    <button class="nav-btn" data-tab="tab-pontos" type="button">Pontos</button>
+    <button class="nav-btn" data-tab="tab-guerra" type="button">Guerra</button>
+    <button class="nav-btn" data-tab="tab-xtreinos" type="button">X-Treinos</button>
+    <button class="nav-btn" data-tab="tab-ideias" type="button">Ideias</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "painel_guilda_lideranca_v1";
+
+    const defaultData = {
+      points: 24030,
+      war: 8040,
+      members: [],
+      scrims: [],
+      ideas: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          points: Number.isFinite(Number(parsed.points)) ? Number(parsed.points) : defaultData.points,
+          war: Number.isFinite(Number(parsed.war)) ? Number(parsed.war) : defaultData.war,
+          members: Array.isArray(parsed.members) ? parsed.members : [],
+          scrims: Array.isArray(parsed.scrims) ? parsed.scrims : [],
+          ideas: Array.isArray(parsed.ideas) ? parsed.ideas : []
+        };
+      } catch (e) {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast("Dados salvos");
+      } catch (e) {
+        showToast("Aviso: armazenamento bloqueado neste navegador");
+      }
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString("pt-BR");
+    }
+
+    function renderAll() {
+      document.getElementById("statMembers").textContent = formatNum(state.members.length);
+      document.getElementById("statPoints").textContent = formatNum(state.points);
+      document.getElementById("statWar").textContent = formatNum(state.war);
+      document.getElementById("statScrims").textContent = formatNum(state.scrims.length);
+
+      document.getElementById("inputPoints").value = state.points;
+      document.getElementById("inputWar").value = state.war;
+
+      renderMembers();
+      renderScrims();
+      renderIdeas();
+    }
+
+    function renderMembers() {
+      const query = (document.getElementById("searchMember").value || "").toLowerCase().trim();
+      const list = document.getElementById("membersList");
+      const filtered = state.members.filter((m) =>
+        [m.nick, m.id, m.phone].some((v) => String(v || "").toLowerCase().includes(query))
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="item-sub" style="margin-top: 12px;">Nenhum membro cadastrado ainda.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map(
+          (m) => `
+          <div class="list-item">
+            <div>
+              <div class="item-main">${escapeHtml(m.nick)} <span class="item-sub">• ID: ${escapeHtml(m.id)}</span></div>
+              <div class="item-sub">WhatsApp: ${escapeHtml(m.phone)}</div>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-danger" onclick="deleteMember('${encodeURIComponent(String(m.id))}')" type="button">Excluir</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderScrims() {
+      const list = document.getElementById("scrimsList");
+      if (!state.scrims.length) {
+        list.innerHTML = `<div class="item-sub" style="margin-top: 12px;">Nenhum treino agendado.</div>`;
+        return;
+      }
+      list.innerHTML = state.scrims
+        .map(
+          (s, idx) => `
+          <div class="list-item">
+            <div class="item-main">${escapeHtml(s)}</div>
+            <button class="btn btn-danger" onclick="deleteScrim(${idx})" type="button">Remover</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderIdeas() {
+      const list = document.getElementById("ideasList");
+      if (!state.ideas.length) {
+        list.innerHTML = `<div class="item-sub" style="margin-top: 12px;">Nenhuma ideia salva ainda.</div>`;
+        return;
+      }
+      list.innerHTML = state.ideas
+        .map(
+          (idea, idx) => `
+          <div class="list-item">
+            <div class="item-main">${escapeHtml(idea)}</div>
+            <button class="btn btn-danger" onclick="deleteIdea(${idx})" type="button">Apagar</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.deleteMember = function (encodedId) {
+      const id = decodeURIComponent(String(encodedId || ""));
+      state.members = state.members.filter((m) => String(m.id) !== id);
+      saveState();
+    };
+
+    window.deleteScrim = function (idx) {
+      state.scrims.splice(idx, 1);
+      saveState();
+    };
+
+    window.deleteIdea = function (idx) {
+      state.ideas.splice(idx, 1);
+      saveState();
+    };
+
+    document.getElementById("addMemberBtn").addEventListener("click", () => {
+      const nick = document.getElementById("memberNick").value.trim();
+      const id = document.getElementById("memberId").value.trim();
+      const phone = document.getElementById("memberPhone").value.trim();
+      if (!nick || !id || !phone) {
+        showToast("Preencha Nick, ID e WhatsApp");
+        return;
+      }
+      state.members.unshift({ nick, id, phone });
+      document.getElementById("memberNick").value = "";
+      document.getElementById("memberId").value = "";
+      document.getElementById("memberPhone").value = "";
+      saveState();
+    });
+
+    document.getElementById("searchMember").addEventListener("input", renderMembers);
+
+    document.getElementById("savePointsBtn").addEventListener("click", () => {
+      const val = Number(document.getElementById("inputPoints").value);
+      state.points = Number.isFinite(val) ? val : 0;
+      saveState();
+    });
+
+    document.getElementById("saveWarBtn").addEventListener("click", () => {
+      const val = Number(document.getElementById("inputWar").value);
+      state.war = Number.isFinite(val) ? val : 0;
+      saveState();
+    });
+
+    document.getElementById("addScrimBtn").addEventListener("click", () => {
+      const title = document.getElementById("scrimTitle").value.trim();
+      if (!title) return;
+      state.scrims.unshift(title);
+      document.getElementById("scrimTitle").value = "";
+      saveState();
+    });
+
+    document.getElementById("addIdeaBtn").addEventListener("click", () => {
+      const text = document.getElementById("ideaText").value.trim();
+      if (!text) return;
+      state.ideas.unshift(text);
+      document.getElementById("ideaText").value = "";
+      saveState();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      document.getElementById("backupArea").value = JSON.stringify(state, null, 2);
+      showToast("Backup gerado");
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      try {
+        const raw = document.getElementById("backupArea").value.trim();
+        const parsed = JSON.parse(raw);
+        state = {
+          points: Number(parsed.points) || 0,
+          war: Number(parsed.war) || 0,
+          members: Array.isArray(parsed.members) ? parsed.members : [],
+          scrims: Array.isArray(parsed.scrims) ? parsed.scrims : [],
+          ideas: Array.isArray(parsed.ideas) ? parsed.ideas : []
+        };
+        saveState();
+      } catch (e) {
+        showToast("JSON inválido");
+      }
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    let audioCtx = null;
+    let gainNode = null;
+    let chordTimer = null;
+    let isPlaying = false;
+
+    const chords = [
+      [220.0, 261.63, 329.63],
+      [174.61, 220.0, 261.63],
+      [130.81, 196.0, 246.94],
+      [196.0, 246.94, 293.66]
+    ];
+    let chordIndex = 0;
+
+    function playChord(freqs) {
+      if (!audioCtx || !gainNode) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((f) => {
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.08, now + 0.4);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+        osc.connect(noteGain);
+        noteGain.connect(gainNode);
+
+        osc.start(now);
+        osc.stop(now + 2.9);
+      });
+    }
+
+    function startLofi() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = Number(document.getElementById("volumeRange").value);
+        gainNode.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      isPlaying = true;
+      document.getElementById("toggleAudioBtn").textContent = "❚❚ Pausar Lo-Fi";
+      document.getElementById("audioStatus").textContent = "Tocando synth Lo-Fi ambiente";
+      playChord(chords[chordIndex]);
+      chordTimer = setInterval(() => {
+        chordIndex = (chordIndex + 1) % chords.length;
+        playChord(chords[chordIndex]);
+      }, 2800);
+    }
+
+    function stopLofi() {
+      isPlaying = false;
+      clearInterval(chordTimer);
+      document.getElementById("toggleAudioBtn").textContent = "▶ Tocar Lo-Fi";
+      document.getElementById("audioStatus").textContent = "Pausado";
+    }
+
+    document.getElementById("toggleAudioBtn").addEventListener("click", () => {
+      if (isPlaying) stopLofi();
+      else startLofi();
+    });
+
+    document.getElementById("volumeRange").addEventListener("input", (e) => {
+      if (gainNode) {
+        gainNode.gain.value = Number(e.target.value);
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
